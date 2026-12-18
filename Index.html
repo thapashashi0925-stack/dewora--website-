@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DEWORA | Fresh & Healthy</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#102b20;color:white}
+header{text-align:center;padding:25px;background:#164d32}
+header h1{font-size:38px;letter-spacing:4px;margin:0}
+header p{color:#d4e8d7}
+main{max-width:600px;margin:auto;padding:20px}
+h2{text-align:center;color:#a9e5ae}
+.product{background:#1d4932;padding:18px;margin:15px 0;border-radius:14px;display:flex;justify-content:space-between;align-items:center}
+button{background:#b5e8a8;color:#12351f;border:0;padding:12px 18px;border-radius:8px;font-weight:bold}
+#cart{background:#1d4932;padding:18px;border-radius:14px;margin-top:25px}
+input{width:100%;padding:13px;margin:8px 0;border-radius:7px;border:0}
+footer{text-align:center;padding:25px;color:#b5d5bd}
+</style>
+</head>
+<body>
+<header>
+<h1>DEWORA</h1>
+<p>FRESH • HEALTHY • DELICIOUS</p>
+</header>
+<main>
+<h2>Our Menu</h2>
+<div class="product">
+<div>☕ Hot Coffee<br>₹30</div>
+<button onclick="add('Hot Coffee',30)">Add</button>
+</div>
+<div class="product">
+<div>🍎 Fruit Chaat<br>₹40</div>
+<button onclick="add('Fruit Chaat',40)">Add</button>
+</div>
+<div id="cart">
+<h2>Your Cart</h2>
+<div id="items">Your cart is empty</div>
+<h3 id="total">Total: ₹0</h3>
+<input id="customer" placeholder="Your Name">
+<input id="phone" placeholder="Mobile Number">
+<button onclick="order()">Order on WhatsApp</button>
+</div>
+</main>
+<footer>DEWORA | Thank you for visiting!</footer>
+<script>
+let cart=[];
+function add(name,price){
+let item=cart.find(x=>x.name===name);
+if(item)item.qty++;
+else cart.push({name,price,qty:1});
+show();
+}
+function show(){
+document.getElementById('items').innerHTML=cart.map(x=>x.name+' × '+x.qty).join('<br>')||'Your cart is empty';
+let total=cart.reduce((s,x)=>s+x.price*x.qty,0);
+document.getElementById('total').innerText='Total: ₹'+total;
+}
+function order(){
+if(!cart.length)return alert('Please add a product');
+let name=document.getElementById('customer').value.trim();
+let phone=document.getElementById('phone').value.trim();
+if(!name||!phone)return alert('Enter your name and phone');
+let msg='DEWORA Order\nName: '+name+'\nPhone: '+phone+'\n'+cart.map(x=>x.name+' x '+x.qty+' = ₹'+x.price*x.qty).join('\n')+'\nTotal: ₹'+cart.reduce((s,x)=>s+x.price*x.qty,0);
+window.open('https://wa.me/918054596063?text='+encodeURIComponent(msg),'_blank');
+}
+</script>
+</body>
+</html>
